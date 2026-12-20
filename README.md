@@ -1,6 +1,6 @@
 # k-etl-quarantine
 
-K0758 · 异常记录隔离 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0758 · 异常记录隔离 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 异常记录隔离(Dead-Letter)队列，将畸形记录及其偏移和原因码写入有界隔离区，满载拒绝不丢失已隔离记录。
 
@@ -11,7 +11,7 @@ K0758 · 异常记录隔离 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import etl_quarantine;`：
 
 ```sh
-k add kense-labs/k-etl-quarantine --version "^0.1.0"
+k add kense-labs/k-etl-quarantine --version "^0.1.1"
 k lock
 k audit
 ```
