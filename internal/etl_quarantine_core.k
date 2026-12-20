@@ -1,4 +1,4 @@
-namespace core;
+namespace etl_quarantine_core;
 
 import std;
 

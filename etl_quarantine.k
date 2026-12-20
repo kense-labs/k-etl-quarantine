@@ -1,7 +1,7 @@
 namespace etl_quarantine;
 
 import std;
-import .internal.core;
+import .internal.etl_quarantine_core;
 
 struct Quarantine {
     cap:     i64    = 4,
@@ -23,7 +23,7 @@ fn quarantine_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn reject_row(q: Quarantine&, row_off: i64, reason: i64) -> RejectStatus {
-    if row_off < 0 || !core::valid_reason(reason) || q.cap <= 0 || q.cap > 8 {
+    if row_off < 0 || !etl_quarantine_core::valid_reason(reason) || q.cap <= 0 || q.cap > 8 {
         return RejectStatus { ok: false, rc: 1, quarantined: q.len };
     }
     if q.len >= q.cap {
