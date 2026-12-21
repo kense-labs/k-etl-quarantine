@@ -16,21 +16,21 @@ struct RejectStatus {
     quarantined: i64  = 0,
 }
 
-fn quarantine_diagnostic(rc: i64) -> const u8[:] {
+inline fn quarantine_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid row offset or reason code"; }
     return "quarantine dead-letter queue full";
 }
 
-fn reject_row(q: Quarantine&, row_off: i64, reason: i64) -> RejectStatus {
+inline fn reject_row(q: Quarantine&, row_off: i64, reason: i64) -> RejectStatus {
     if row_off < 0 || !etl_quarantine_core::valid_reason(reason) || q.cap <= 0 || q.cap > 8 {
         return RejectStatus { ok: false, rc: 1, quarantined: q.len };
     }
     if q.len >= q.cap {
         return RejectStatus { ok: false, rc: 2, quarantined: q.len };
     }
-    q.row_off[q.len] = row_off;
-    q.reasons[q.len] = reason;
+    q.row_off[(q.len) & 7] = row_off;
+    q.reasons[(q.len) & 7] = reason;
     q.len += 1;
     return RejectStatus { ok: true, rc: 0, quarantined: q.len };
 }
